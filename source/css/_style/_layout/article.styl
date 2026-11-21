@@ -77,21 +77,26 @@
 
   blockquote
     color: var(--color-meta)
-    //background: var(--color-block)
+    background: var(--color-block)
     border-left: $border-codeblock solid $color-theme
-    //border-radius: $border-codeblock
+    border-radius: $border-codeblock
 
   blockquote
     &,p,ul,ol
       text-align: left
       word-wrap: normal
       font-size: $fontsize-list
-      padding: .2rem .5rem
-      margin: 0
+      margin-top: .5em
+      margin-bottom: .5em
     position: relative
     width: 100%
-    padding: $gap
+    padding: $gap * 0.5 $gap
     trans()
+    // 首尾段落不额外撑开内边距
+    & > :first-child
+      margin-top: 0
+    & > :last-child
+      margin-bottom: 0
     footer
       padding: 0
       text-align: justify
